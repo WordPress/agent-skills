@@ -38,6 +38,11 @@ each ability against a live environment.
   on `idempotent: true` abilities to flag candidates for review
   (return-value equality is a signal, not a verdict — core defines
   idempotent as "no additional effect on the environment").
+  Runtime mode seeds data and runs abilities as an administrator, so
+  run it only in a disposable environment (wp-env, Playground, or a
+  throwaway container), never against a site with real users or
+  content. See `references/runtime-harness.md` "Harness rule:
+  disposable environment only".
 
 Both modes produce the same structured report format.
 
@@ -55,7 +60,8 @@ for the static blind spots.
    Common patterns: `npm run wp-env start`, `npx wp-env start`, or a
    composer-based bring-up. Plugin families with their own dev tooling
    will document their own command. Do NOT assume `npm run wp-env`
-   works.
+   works. If the command is not wp-env or WordPress Playground, ask the
+   user to confirm the target is disposable before running anything.
 4. **(Optional) Audit doc path** — enables cross-checks between the
    audit and the registered abilities, and validates the audit itself.
 5. **Report output path** — explicit path, typically the user's vault.
@@ -184,6 +190,10 @@ WARNs without FAILs → WARN; otherwise PASS.
 - **Env not reachable (runtime)** — env-up failed or Docker isn't
   running. Re-run `wp-project-triage`, then fix the env. Don't fall
   back silently to static without noting it in the report.
+- **Target may not be disposable (runtime)** — the env CLI reaches a
+  staging, production, or shared site, or the user can't confirm it is
+  a throwaway. Don't seed data or execute abilities there. Offer static
+  mode, or ask for a wp-env / Playground target.
 - **No abilities in source** — return a clear "nothing to verify"
   report.
 - **Audit schema mismatch** — point at
