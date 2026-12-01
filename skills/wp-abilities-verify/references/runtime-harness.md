@@ -9,6 +9,25 @@ only surfaces against a booted WordPress: missing constructor arguments,
 bootstrap-ordering issues, schema-validator paths, capability-roundtrip
 failures, and idempotency violations at the response-byte level.
 
+## Harness rule: disposable environment only
+
+Every check below runs as an administrator (`wp --user=admin eval`). The
+harness seeds posts, users, and options, executes abilities whose
+`readonly` claim is still under test, calls write abilities with missing
+input, and runs `idempotent: true` abilities twice. If an annotation or a
+validator is wrong, those calls write.
+
+- Run runtime mode only against a disposable environment: wp-env,
+  WordPress Playground, or a fresh container you can throw away.
+- Never point the env CLI at a site with real users or content, including
+  staging copies of production.
+- If the env-up command is not wp-env or Playground, ask the user to
+  confirm the target is disposable before seeding anything. No
+  confirmation → stop and offer static mode instead.
+- Skip executing abilities annotated `destructive: true` unless the user
+  explicitly opts in. Report them as `SKIPPED (destructive, no opt-in)`,
+  not OK.
+
 ## Harness rule: stop on first fatal
 
 If any step below produces a PHP fatal, STOP. Later steps won't produce
@@ -37,7 +56,9 @@ Plugin families with their own dev tooling will have their own bring-up
 command in `AGENTS.md`; follow it as documented.
 
 If `AGENTS.md` doesn't document it, ask the user rather than guessing.
-Record the env-up command + the corresponding wp-cli invocation (e.g.
+Record the env-up command, whether the target is disposable (and how
+that was established: wp-env, Playground, or user confirmation), and the
+corresponding wp-cli invocation (e.g.
 `npx wp-env run cli wp`) and use them uniformly for the rest of the
 harness.
 
@@ -255,6 +276,9 @@ representative-input block above.
 
 ## Check 4 — each write ability's missing-input returns `ability_invalid_input` or `<plugin>_missing_<field>`
 
+Skip abilities annotated `destructive: true` unless the user opted in: if
+validation is the defect, this call runs the destructive write.
+
 ```bash
 <env-cli> wp --user=admin eval '
 $a = wp_get_ability( "<plugin>/<write-ability>" );
@@ -356,7 +380,8 @@ threw — also a hard FAIL.
 ## Check 6 — twin-invocation heuristic for idempotent abilities
 
 Only apply this to abilities annotated `idempotent: true` whose `execute()`
-returned without error in Check 3. Per `annotation-correctness.md` step
+returned without error in Check 3, and skip any that are also
+`destructive: true` unless the user opted in. Per `annotation-correctness.md` step
 "Runtime check complement", this is a *heuristic*: idempotent in core
 means "no additional effect on the environment" (per the `idempotent`
 annotation's docblock in `class-wp-ability.php`), not "byte-identical
@@ -408,6 +433,8 @@ The runtime harness writes a dedicated section in the run report:
 ## Runtime harness
 
 **Env:** wp-env (Docker), WordPress 7.0, <plugin> <version>
+**Disposable:** yes (wp-env) | yes (user confirmed) — runtime mode does not run otherwise
+**Destructive opt-in:** no — destructive abilities reported as SKIPPED
 **Captured:** <YYYY-MM-DD HH:MM>
 
 ### Check 1 — enumeration
