@@ -1,7 +1,7 @@
 ---
 name: wp-docs
 description: "Use when writing or reviewing WordPress documentation: wordpress docs, WP docs standards, review docs, PHPDoc standards, documentation standards. Covers user-facing markdown docs and inline PHP documentation (PHPDoc). Two modes: write (create/update) and review (audit + optional --fix)."
-compatibility: "Targets WordPress 6.9+ (PHP 7.2.24+). Filesystem-based agent with bash + node."
+compatibility: "Targets WordPress 7.2+ (PHP 7.4.0+). Filesystem-based agent with bash + node."
 ---
 
 # WP Documentation Standards
