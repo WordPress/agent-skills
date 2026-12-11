@@ -34,6 +34,7 @@ Agent Skills solve this by giving AI assistants **expert-level WordPress knowled
 | **wp-wpcli-and-ops** | WP-CLI commands, automation, multisite, search-replace |
 | **wp-performance** | Profiling, caching, database optimization, Server-Timing |
 | **wp-phpstan** | PHPStan static analysis for WordPress projects (config, baselines, WP-specific typing) |
+| **php-version-bump** | Raise a plugin's or theme's supported PHP range, with compatibility, Composer and test evidence on both ends |
 | **wp-playground** | WordPress Playground routing, CLI runs, browser previews, and snapshots |
 | **wpds** | WordPress Design System |
 | **wp-plugin-directory-guidelines** | WordPress Plugin Directory Guidelines |
