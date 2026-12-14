@@ -1,0 +1,27 @@
+{
+  "name": "Raise a plugin's minimum PHP version and test up to the newest release",
+  "skills": ["wordpress-router", "wp-project-triage", "php-version-bump"],
+  "query": "Our WordPress plugin still says Requires PHP: 7.4. Bump the minimum to 8.2 and make sure it works up to PHP 8.5.",
+  "expected_behavior": [
+    "Step 1: Run wordpress-router and wp-project-triage to confirm a plugin and detect its Composer, test and CI setup",
+    "Step 2: Route to php-version-bump with min 8.2 and max 8.5",
+    "Step 3: Check when the requested minimum stops getting security fixes and flag it in the report if that is close",
+    "Step 4: Run skills/php-version-bump/scripts/check.sh <path> 8.2 8.5 before changing anything, and read every section",
+    "Step 5: Run the test suite and the runtime check on 8.5 against the unchanged code as a baseline, or record them as not run with the commands",
+    "Step 6: Report touchpoints, own-code and third-party findings, Composer state and skipped checks, then ask whether to stop at the report or apply",
+    "Step 7: If applying, set Requires PHP in the main file header, the bootstrap guard and composer.json to 8.2, keeping the guard",
+    "Step 8: Leave readme.txt without a Requires PHP line if it had none",
+    "Step 9: Set PHPCompatibility testVersion to 8.2- with no upper bound, and make the CI matrix cover 8.2 through 8.5",
+    "Step 10: Refresh composer.lock with Composer when composer.json changed, never by hand",
+    "Step 11: Remove polyfills and version branches for PHP below 8.2 without modernising other syntax, and never edit vendor/",
+    "Step 12: Re-run check.sh and the tests on 8.2 and 8.5, then hand back a table of every check with the version it ran on"
+  ],
+  "success_criteria": [
+    "Evidence is gathered and reported before any file is edited",
+    "The bootstrap guard is kept and only raised to 8.2",
+    "No Requires PHP line is added to readme.txt and no testVersion upper bound is added",
+    "vendor/ and vendor-prefixed/ are not edited",
+    "Tests run on both 8.2 and 8.5, or are reported as blockers with exact commands",
+    "No check that did not run is reported as passing"
+  ]
+}

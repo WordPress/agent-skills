@@ -51,6 +51,8 @@ Route by intent even if repo kind is broad (like `wp-site`):
   - Route → `wp-testing` (planned).
 - **PHPStan / static analysis / phpstan.neon / phpstan-baseline.neon**
   - Route → `wp-phpstan`.
+- **Raise minimum PHP / Requires PHP / PHP compatibility / test on a newer PHP version**
+  - Route → `php-version-bump`.
 - **Performance / caching / query profiling / editor slowness**
   - Route → `wp-performance`.
 - **Security / nonces / capabilities / sanitization/escaping / uploads**
