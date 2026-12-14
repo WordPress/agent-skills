@@ -1,7 +1,7 @@
 ---
 name: wp-plugin-check
 description: "Use when running or interpreting Plugin Check (PCP) for a WordPress plugin: pre-submission and pre-release quality gates, the wp plugin check CLI, static vs runtime checks, filtering by category (security, performance, accessibility, internationalization), reading errors vs warnings, and wiring Plugin Check into CI."
-compatibility: "Targets WordPress 6.9+ (PHP 7.2.24+). Filesystem-based agent with bash + node. Requires the Plugin Check plugin and (preferably) WP-CLI."
+compatibility: "Targets WordPress 7.0+ (PHP 7.4.0+). Filesystem-based agent with bash + node. Requires the Plugin Check plugin and (preferably) WP-CLI."
 ---
 
 # WP Plugin Check (PCP)
