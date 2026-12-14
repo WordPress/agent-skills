@@ -114,8 +114,9 @@ and verify it matches the annotation claim:
 - `readonly: true` → callback must not write to the database, the
   options table, post / user / term / comment data, the filesystem,
   cron, or via non-GET HTTP / REST delegates.
-- `destructive: false` → callback must not delete, refund, void,
-  cancel, or trash.
+- `destructive: false` → writes must be purely additive; callback must
+  not overwrite or remove existing state (including updates to existing
+  records, as well as delete, refund, void, cancel, or trash).
 - `idempotent: true` → repeated calls with the same input have no
   additional effect on the environment (per the `idempotent`
   annotation's docblock in `class-wp-ability.php`). Static catches
