@@ -1,12 +1,18 @@
 {
   "source": "https://api.github.com/repos/WordPress/gutenberg/releases?per_page=50",
   "latest": {
-    "tag": "v24.5.0",
-    "name": "24.5.0",
-    "publishedAt": "2026-11-25T16:30:06Z",
-    "url": "https://github.com/WordPress/gutenberg/releases/tag/v24.5.0"
+    "tag": "v24.6.0",
+    "name": "24.6.0",
+    "publishedAt": "2026-12-09T20:11:21Z",
+    "url": "https://github.com/WordPress/gutenberg/releases/tag/v24.6.0"
   },
   "recent": [
+    {
+      "tag": "v24.6.0",
+      "name": "24.6.0",
+      "publishedAt": "2026-12-09T20:11:21Z",
+      "url": "https://github.com/WordPress/gutenberg/releases/tag/v24.6.0"
+    },
     {
       "tag": "v24.5.0",
       "name": "24.5.0",
@@ -180,12 +186,6 @@
       "name": "23.1.1",
       "publishedAt": "2026-05-08T14:28:37Z",
       "url": "https://github.com/WordPress/gutenberg/releases/tag/v23.1.1"
-    },
-    {
-      "tag": "v23.1.0",
-      "name": "23.1.0",
-      "publishedAt": "2026-05-07T14:49:47Z",
-      "url": "https://github.com/WordPress/gutenberg/releases/tag/v23.1.0"
     }
   ]
 }
