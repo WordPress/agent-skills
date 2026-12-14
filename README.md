@@ -163,7 +163,7 @@ node shared/scripts/skillpack-build.mjs --clean --targets=antigravity
 node shared/scripts/skillpack-install.mjs --targets=antigravity-global
 ```
 
-This installs skills to `~/.gemini/antigravity/skills/` where Antigravity will discover them.
+This installs skills to `~/.gemini/config/skills/` where Antigravity will discover them.
 
 ### Available options
 

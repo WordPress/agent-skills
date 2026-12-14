@@ -26,7 +26,7 @@ function usage() {
       "  cursor              Install to <dest>/.cursor/skills/",
       "  cursor-global       Install to ~/.cursor/skills/ (user-level, ignores --dest)",
       "  antigravity         Install to <dest>/.agents/skills/",
-      "  antigravity-global  Install to ~/.gemini/antigravity/skills/ (user-level, ignores --dest)",
+      "  antigravity-global  Install to ~/.gemini/config/skills/ (user-level, ignores --dest)",
       "",
       "Examples:",
       "  # Build and install to a WordPress project",
@@ -169,7 +169,7 @@ function getDestDir(destRepoRoot, target) {
     return path.join(os.homedir(), ".cursor", "skills");
   }
   if (target === "antigravity-global") {
-    return path.join(os.homedir(), ".gemini", "antigravity", "skills");
+    return path.join(os.homedir(), ".gemini", "config", "skills");
   }
 
   // Other targets require destRepoRoot
