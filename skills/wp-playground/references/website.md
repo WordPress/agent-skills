@@ -24,7 +24,7 @@ Fall back per operation, loading the fallback reference only when needed. Keep t
 
 ## Create or open a site with a URL
 
-For a blank disposable Playground site, use `https://playground.wordpress.net/` with no query parameters.
+For a blank disposable Playground site, use `https://playground.wordpress.net/?storage=temp`. A bare `https://playground.wordpress.net/` URL creates an autosaved browser site (`storage: "opfs"`, `persistence: "autosave"`) when browser storage and saving are available, and Playground keeps up to five recent autosaves before pruning older ones.
 
 Use Query API URLs when the setup is simple enough to express as URL parameters:
 
@@ -36,7 +36,7 @@ Practical URL parameters for agents:
 
 - `php=<version>` and `wp=<version>`: choose runtime versions.
 - `plugin=<slug>` and `theme=<slug>`: install WordPress.org assets; repeat the parameter for multiple assets, such as `?plugin=gutenberg&plugin=woocommerce&networking=yes`.
-- `networking=yes|no`: allow or block downloads for plugins, themes, translations, imports, and PR builds. Use `networking=no` or omit networking for offline/simple tests.
+- `networking=yes|no`: allow or block outbound PHP networking and runtime downloads for plugins, themes, translations, imports, and PR builds (defaults to `yes`). Pass `networking=no` explicitly for offline tests; omitting `networking` leaves outbound networking enabled.
 - `login=yes|no`: control admin auto-login. Use `login=no` to prevent automatic admin login; admin pages will require manual login.
 - `multisite=yes|no`: choose single-site or multisite mode at boot.
 - `url=/path/`: choose the first page to show. Use `/wp-admin/` for the dashboard or `/wp-admin/site-editor.php` for the Site Editor.
@@ -44,6 +44,7 @@ Practical URL parameters for agents:
 - `import-site=<zip-url>`: import a public, URL-encoded, CORS-enabled site ZIP.
 - `import-wxr=<wxr-url>`: import a public, URL-encoded, CORS-enabled WordPress export XML/WXR file.
 - `site-slug=<slug>`: select a saved browser site by slug. Use the selected interaction method to discover existing slugs first.
+- `storage=temp`: create a temporary in-memory site discarded on refresh or tab close (without it, Playground may autosave the new site when browser storage and saving are available).
 - `if-stored-site-missing=prompt`: ask the user whether to save a new site when `site-slug` is missing.
 - `blueprint-url=<url>`: load a public Blueprint JSON file or Blueprint bundle ZIP.
 - `lazy`: show a Run button and defer loading until clicked, useful for tutorials and click-to-run demos.
