@@ -40,7 +40,7 @@ All optional. Only documented keys are allowed — the schema rejects unknown pr
 | `constants` | object | Shorthand for `defineWpConfigConsts`. Values: string/boolean/number |
 | `plugins` | array | Shorthand for `installPlugin` steps. Strings = wp.org slugs |
 | `siteOptions` | object | Shorthand for `setSiteOptions` |
-| `login` | boolean or object | `true` = login as admin. Object = `{ username?, password? }` (both default to `"admin"`/`"password"`) |
+| `login` | boolean or object | `true` = login as `"admin"`/`"password"`. Object = `{ username, password }` — both fields required |
 | `steps` | array | Main execution pipeline. Runs after shorthands |
 
 ### preferredVersions Values
@@ -151,7 +151,7 @@ Only needed for plugins/themes already on disk (e.g. after `writeFile`/`writeFil
 ```json
 {
   "step": "writeFiles",
-  "writeToPath": "/wordpress/wp-content/plugins/",
+  "writeToPath": "/wordpress/wp-content/plugins/my-plugin/",
   "filesTree": {
     "resource": "literal:directory",
     "name": "my-plugin",
@@ -165,7 +165,7 @@ Only needed for plugins/themes already on disk (e.g. after `writeFile`/`writeFil
 }
 ```
 
-**`writeFiles` requires a DirectoryReference** (`literal:directory` or `git:directory`) as `filesTree` — not a plain object.
+**`writeFiles` accepts a DirectoryReference** (`literal:directory` or `git:directory`) or an inline `{ name, files }` directory object (with optional `"resource": "literal:directory"`) as `filesTree` — not a flat filename-to-content object. It writes `filesTree.files` directly into `writeToPath` without creating a `filesTree.name` subdirectory, so include the target folder in `writeToPath`.
 
 Other file operations: `mkdir`, `cp`, `mv`, `rm`, `rmdir`, `unzip`.
 
@@ -214,7 +214,7 @@ The step name is `wp-cli` (with hyphen), NOT `cli` or `wpcli`.
 | `importWordPressFiles` | `wordPressFilesZip`, `pathInZip?` — imports a full WordPress directory from a zip |
 | `request` | `request: { url, method?, headers?, body? }` |
 | `updateUserMeta` | `userId`, `meta` |
-| `runWpInstallationWizard` | `options?` — runs the WP install wizard with given options |
+| `runWpInstallationWizard` | `options` (required; pass `{}` for defaults; inner fields `adminUsername?`, `adminPassword?` are optional) — runs the WP install wizard |
 | `resetData` | (no props) |
 
 ## Common Patterns
@@ -234,7 +234,7 @@ The step name is `wp-cli` (with hyphen), NOT `cli` or `wpcli`.
 ```json
 {
   "step": "writeFiles",
-  "writeToPath": "/wordpress/wp-content/plugins/",
+  "writeToPath": "/wordpress/wp-content/plugins/my-plugin/",
   "filesTree": {
     "resource": "literal:directory",
     "name": "my-plugin",
@@ -275,7 +275,10 @@ Then activate it with a separate step:
 |---------|---------|
 | `pluginZipFile` / `themeZipFile` | `pluginData` / `themeData` |
 | `"step": "cli"` | `"step": "wp-cli"` |
-| Flat object as `writeFiles.filesTree` | Must be a `literal:directory` or `git:directory` resource |
+| Flat file map as `writeFiles.filesTree` | Must be `{ name, files }` (inline directory), `literal:directory`, or `git:directory` |
+| `writeFiles` pointing to `/plugins/` for a multi-file plugin | `filesTree.name` is not appended — include the target folder in `writeToPath` (`/wordpress/wp-content/plugins/my-plugin/`) |
+| Partial top-level `login` object (`{ "username": "admin" }`) | Provide both `username` and `password`, or use `"login": true` |
+| `runWpInstallationWizard` without `options` | `options` is required — pass `"options": {}` when using defaults |
 | Path separators in `files` keys | Use nested objects for subdirectories |
 | `runPHP` without `wp-load.php` | Always `require '/wordpress/wp-load.php';` for WP functions |
 | Invented top-level keys | Only documented keys work — schema rejects unknown properties |
