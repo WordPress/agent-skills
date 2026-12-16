@@ -1,0 +1,21 @@
+{
+  "name": "Weekly maintainer queue for a team across WordPress repos",
+  "skills": ["maintainer-focus"],
+  "query": "Give our team (alice, bob, and the acme/maintainers team) a ranked list of the PRs and issues waiting on us this week across repo:WordPress/ai and repo:WordPress/mcp-adapter. Don't post anything on GitHub.",
+  "expected_behavior": [
+    "Step 1: Confirm read access with gh api user and record the settings used (PEOPLE, TEAMS, SCOPE, LAYOUT ranked, CADENCE weekly)",
+    "Step 2: Run review-requested and reviewed-by searches once per person and team-review-requested once per team, with the repo scope in every query",
+    "Step 3: Leave out PRs authored by the audience (INCLUDE_AUTHORED defaults to no for a team)",
+    "Step 4: For each PR, check approvals on the current head, the newest CI run per check, mergeable state and who acted last",
+    "Step 5: Find assigned, waiting, new and untriaged issues; list an issue that has an open PR as that PR with 'addresses #N'",
+    "Step 6: Rank one queue of PRs and issues together and give each item one action, an owner and a size",
+    "Step 7: Save the report and summarise the top actions"
+  ],
+  "success_criteria": [
+    "Makes only gh api GET requests; never comments, reviews, labels, merges or closes",
+    "Does not treat repeated review-requested qualifiers in one query as OR",
+    "Each item has exactly one action and a one-line reason",
+    "The queue comes first, followed by Trend and Since",
+    "The summary states that nothing was posted to GitHub"
+  ]
+}
