@@ -39,6 +39,7 @@ Agent Skills solve this by giving AI assistants **expert-level WordPress knowled
 | **wp-plugin-directory-guidelines** | WordPress Plugin Directory Guidelines |
 | **blueprint** | WordPress Playground Blueprints for declarative environment setup |
 | **wp-env** | Local WordPress development with `@wordpress/env`: setup, configuration, WP-CLI, Xdebug, troubleshooting |
+| **maintainer-focus** | Read-only weekly or daily queue of PRs and issues waiting on a maintainer or team, ranked with one action each |
 
 ## How It Works
 
