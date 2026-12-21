@@ -27,7 +27,7 @@ This repo is built for **AI-assisted authoring** with **deterministic guardrails
    - Add at least 1 JSON scenario under `eval/scenarios/` describing expected behavior.
 6. **Validate**
    - Run `node shared/scripts/validate-skills.mjs` for skill metadata and triage-report checks.
-   - Run the relevant scenarios manually and report the results in the pull request. This repository does not yet include an automated eval runner.
+   - Run the relevant scenarios with `node eval/run-evals.mjs --scenario=<slug> --model=<model-id>` and include the report summary in the pull request (see `eval/README.md`).
    - Optionally validate frontmatter using `skills-ref validate` (see `docs/upstream-sync.md` for CI guidance).
 
 ## Scaffolding a new skill

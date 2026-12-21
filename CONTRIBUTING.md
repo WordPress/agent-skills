@@ -95,7 +95,7 @@ See any existing skill for examples.
 
 - Add at least one eval scenario for new skills
 - Run `node shared/scripts/validate-skills.mjs` before submitting
-- Exercise relevant scenarios manually and include the results in your pull request; the repository does not yet provide an automated eval runner
+- Run the relevant scenarios with `node eval/run-evals.mjs --scenario=<slug> --model=<model-id>` and include the report summary in your pull request; see [eval/README.md](eval/README.md) for setup and options
 
 ### Keep It Small
 

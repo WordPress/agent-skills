@@ -201,9 +201,12 @@ node shared/scripts/scaffold-skill.mjs <skill-name> "<description>"
 
 # Validate skills
 node shared/scripts/validate-skills.mjs
+
+# Run one eval scenario against a model (requires OPENROUTER_API_KEY or EVAL_API_KEY + EVAL_BASE_URL)
+node eval/run-evals.mjs --scenario=rest-api-add-custom-endpoint --model=<model-id>
 ```
 
-This command validates skill metadata and the project-triage report. It does not execute the scenarios under `eval/scenarios/`; those currently require manual evaluation.
+`validate-skills.mjs` validates skill metadata and the project-triage report; it does not execute the scenarios under `eval/scenarios/`. `eval/run-evals.mjs` runs one or more scenarios against a model and a judge, and writes a shareable report. See [eval/README.md](eval/README.md) for setup, options, and limitations.
 
 ## Maintainers
 
