@@ -9,7 +9,7 @@
     "Step 4: Identify the POST handler code",
     "Step 5: Verify nonce check exists with wp_verify_nonce() or check_admin_referer()",
     "Step 6: Check the capability appropriate to the action and selected post (for example, edit_post with the post ID) after nonce verification and before protected work",
-    "Step 7: Do not require manage_options for every post callback; use it for the separate option-write example",
+    "Step 7: Do not require manage_options for every post callback; match the capability to what each callback does",
     "Step 8: Sanitize/validate all input with sanitize_text_field(), absint(), etc.",
     "Step 9: Use wp_unslash() before sanitization for $_POST data",
     "Step 10: Reject request values not present in the hardcoded callback map",
