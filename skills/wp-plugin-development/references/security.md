@@ -267,8 +267,6 @@ wp_delete_file( $target );
 - Root-level files that an integration requires (for example, a service verification file), created only on an explicit administrator action.
 - SVG uploads, only when sanitized server-side by a maintained sanitizer.
 
-## Modifying Files
-
 ## External Services, Credentials, and Privileged State
 
 ### Third-Party Service Usage and Privacy
@@ -331,7 +329,6 @@ When fixing a finding, check what else reaches the same data, sink, or file, and
 - [ ] **Checklist** Ensure all security checklist items are addressed and properly implemented.
 - [ ] **Edge Cases** Verify that all edge cases have been noted for review and not implemented.
 - [ ] **PCP** Run the code through the Plugin Check Plugin's CLI tool to catch any remaining issues. Any findings should be addressed before finalizing the review, and security sniff ignores should be documented and justified.
-- [ ] **PCP CLI** Add code for running the Plugin Check Plugin's CLI tool.
 
 Common review guidance:
 

@@ -33,10 +33,6 @@ $wpdb->get_results(
 );
 ```
 
-TODO: add a sample for a request-chosen table name going through the allowlist and `%i`.
-
-TODO: add the pre-6.2 fallback, which interpolates only the allowlisted constant value because `%i` is not available.
-
 ## Attack methodology
 
 SQL injection

@@ -1,5 +1,11 @@
 # Input: Sanitization Is Not Authorization or Allowlisting
 
+## Contents
+
+- Rules: Prohibited, Required, Exceptions
+- Code: a request-selected option name, a request-selected callback, a request-selected class
+- Attack methodology: arbitrary option update, unsafe reflection
+
 **Prohibited**
 
 - Never treat sanitization as authorization.
@@ -39,10 +45,10 @@ $options = array(
 );
 $key = sanitize_key( wp_unslash( $_POST['setting'] ?? '' ) );
 if ( ! isset( $options[ $key ] ) ) {
-	wp_send_json_error( null, 400 );
+	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
 if ( ! current_user_can( 'manage_options' ) ) {
-	wp_send_json_error( null, 403 );
+	wp_die( esc_html__( 'Operation not allowed.', 'myplugin' ), '', array( 'response' => 403 ) );
 }
 update_option( $options[ $key ], sanitize_text_field( wp_unslash( $_POST['value'] ?? '' ) ) );
 ```
@@ -74,10 +80,10 @@ $tasks   = array(
 $task    = sanitize_key( wp_unslash( $_POST['task'] ?? '' ) );
 $post_id = absint( wp_unslash( $_POST['post_id'] ?? 0 ) );
 if ( ! isset( $tasks[ $task ] ) ) {
-	wp_send_json_error( null, 400 );
+	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
 if ( ! current_user_can( $tasks[ $task ]['capability'], $post_id ) ) {
-	wp_send_json_error( null, 403 );
+	wp_die( esc_html__( 'Operation not allowed.', 'myplugin' ), '', array( 'response' => 403 ) );
 }
 call_user_func( $tasks[ $task ]['callback'], $post_id );
 
@@ -109,10 +115,10 @@ $exporters = array(
 );
 $format    = sanitize_key( wp_unslash( $_POST['format'] ?? '' ) );
 if ( ! isset( $exporters[ $format ] ) ) {
-	wp_send_json_error( null, 400 );
+	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
 if ( ! current_user_can( 'manage_options' ) ) {
-	wp_send_json_error( null, 403 );
+	wp_die( esc_html__( 'Operation not allowed.', 'myplugin' ), '', array( 'response' => 403 ) );
 }
 $class_name = $exporters[ $format ];
 $exporter   = new $class_name();

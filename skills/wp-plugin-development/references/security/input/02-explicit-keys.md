@@ -2,11 +2,11 @@
 
 **Prohibited**
 
-None.
+- Storing, looping over, or passing along a whole `$_POST` / `$_GET` / `$_REQUEST` array. Every key the sender adds comes with it.
 
 **Required**
 
-- Never process a whole `$_POST` / `$_GET` / `$_REQUEST` array; read explicit keys and apply `wp_unslash()` before sanitizing.
+- Read only the keys the handler expects, and apply `wp_unslash()` to each one before sanitizing it for its type.
 
 **Exceptions:** None.
 
@@ -24,17 +24,17 @@ update_option( 'myplugin_settings', $_POST );
 // Safe: browser/admin POST handler.
 check_admin_referer( 'myplugin_save_settings' );
 if ( ! current_user_can( 'manage_options' ) ) {
-	wp_send_json_error( null, 403 );
+	wp_die( esc_html__( 'Operation not allowed.', 'myplugin' ), '', array( 'response' => 403 ) );
 }
 
 // Read the keys the form owns, unslash each one, and sanitize it for its type.
 $color = wp_unslash( $_POST['color'] ?? '' );
 if ( ! is_string( $color ) ) {
-	wp_send_json_error( null, 400 );
+	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
 $color = sanitize_hex_color( $color );
 if ( '' === $color || null === $color ) {
-	wp_send_json_error( null, 400 );
+	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
 $settings = array(
 	'color'   => $color,

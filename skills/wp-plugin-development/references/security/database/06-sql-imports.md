@@ -1,5 +1,11 @@
 # Database Operations: Raw SQL Imports
 
+## Contents
+
+- Rules: Prohibited, Required, Exceptions
+- Code: a backup the plugin produced (keyed hash), where to store it, a file an administrator supplies
+- Attack methodology: unverified backup import
+
 **Prohibited**
 
 This directive is an exception to the prohibitions on concatenating user input into SQL and executing SQL taken from request parameters. These still apply to imports:
@@ -61,9 +67,12 @@ add_action( 'admin_post_myplugin_import', static function () {
 		wp_die( esc_html__( 'Operation not allowed.', 'myplugin' ), '', array( 'response' => 403 ) );
 	}
 
-	$uploads = wp_upload_dir();
-	$file    = trailingslashit( $uploads['basedir'] ) . 'myplugin/backup.sql';
-	$sql     = is_readable( $file ) ? file_get_contents( $file ) : false;
+	/*
+	 * myplugin_backup_file() is a hypothetical helper: it returns the backup's path in a
+	 * folder outside the web root, or in one the server blocks direct requests to.
+	 */
+	$file = myplugin_backup_file();
+	$sql  = is_readable( $file ) ? file_get_contents( $file ) : false;
 	if ( false === $sql ) {
 		wp_die( esc_html__( 'No backup file found.', 'myplugin' ), '', array( 'response' => 404 ) );
 	}
@@ -81,6 +90,8 @@ add_action( 'admin_post_myplugin_import', static function () {
 	}
 } );
 ```
+
+Where the backup is stored: the second unsafe sample reads `uploads/myplugin/backup.sql`, and most servers serve the uploads folder directly. The keyed hash detects a changed file, not a downloaded one, so the safe sample also takes the path from a protected folder. Write backups outside the web root where the host allows it. Otherwise give the file an unguessable name and block direct requests to the folder; `.htaccess` rules do not apply on nginx, so say in the readme which server rule is needed.
 
 Shows: an import file the administrator supplies. The administrator vouches for it, so there is no signature to check, but WordPress handles the upload, only an SQL file is accepted, and the file is deleted after the import.
 
