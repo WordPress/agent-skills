@@ -9,14 +9,16 @@
  * - Every directive file named in SKILL.md or security.md exists.
  * - Every directive file has Prohibited, Required, and Exceptions headings.
  *
- * Usage: node skills/wp-plugin-development/scripts/check_security_refs.mjs
+ * A maintainer check, like validate-skills.mjs: agents do not run it.
+ *
+ * Usage: node shared/scripts/check-security-refs.mjs
  * Exits 1 when a problem is found.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const skillDir = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..' );
+const skillDir = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '..', '..', 'skills', 'wp-plugin-development' );
 const securityDir = path.join( skillDir, 'references', 'security' );
 const directiveFile = /^\d{2}-[a-z0-9-]+\.md$/;
 const directiveMention = /\b([a-z0-9-]+\/\d{2}-[a-z0-9-]+\.md)\b/g;
