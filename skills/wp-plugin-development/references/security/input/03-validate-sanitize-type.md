@@ -13,7 +13,8 @@
 
 | Data type | Sanitize | Validate / note |
 | --- | --- | --- |
-| Numeric ID or count | `absint()` | Reject `0`; check range. IDs: see `04-cast-ids.md`. |
+| Numeric ID | `absint()` | Reject `0`, then check the capability on the converted ID; see `04-cast-ids.md`. |
+| Count or quantity | `absint()` | Check it against the range the feature allows; reject `0` only when the feature needs at least one. `absint()` turns `'-5'` into `5` and a missing value into `0`, so check the raw value first when that difference matters. |
 | Single-line text | `sanitize_text_field()` | Returns `''` when nothing is left after stripping tags and whitespace; reject `''` for a required field, and check length. |
 | Multi-line text | `sanitize_textarea_field()` | Keeps line breaks; returns `''` when nothing is left; reject `''` for a required field. |
 | Email | `sanitize_email()` | Validate the sanitized result with `is_email()`; `sanitize_email()` may return `''` for invalid input. Reject when `is_email( $sanitized_email )` returns `false`, including when the sanitized value is `''`. |
@@ -27,7 +28,10 @@
 | Array of strings | `array_map( 'sanitize_text_field', $values )` | Check `is_array()` first and reject a non-array; reject an empty array for a required field. Check that every element is a string before mapping and reject the input if not: `sanitize_text_field()` returns `''` for an array or object element and casts other scalars to strings, with no error. For nested arrays, validate the expected shape before using `map_deep()`, which sanitizes the leaves of any shape and rejects nothing (available since WordPress 4.4.0). |
 | One of fixed choices | Not a sanitizer job | Allowlist; see `06-allowlist-sensitive-positions.md`. Reject any value not in the allowlist: a strict `in_array( $value, $allowed, true )` check, or a hardcoded map lookup such as `isset( $map[ $value ] )`. |
 
-**Exceptions:** None.
+**Exceptions**
+
+- Secrets (passwords, signatures, tokens, API keys): a sanitizer can change them, so validate them without changing them. See `05-secrets.md`.
+- A value that must be one of a fixed set of choices: a strict match against the allowlist is the check, so it needs no sanitizer. See `06-allowlist-sensitive-positions.md`.
 
 ## Code
 
