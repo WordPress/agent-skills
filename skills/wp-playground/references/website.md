@@ -36,11 +36,11 @@ Practical URL parameters for agents:
 
 - `php=<version>` and `wp=<version>`: choose runtime versions.
 - `plugin=<slug>` and `theme=<slug>`: install WordPress.org assets; repeat the parameter for multiple assets, such as `?plugin=gutenberg&plugin=woocommerce&networking=yes`.
-- `networking=yes|no`: allow or block outbound PHP networking and runtime downloads for plugins, themes, translations, imports, and PR builds (defaults to `yes`). Pass `networking=no` explicitly for offline tests; omitting `networking` leaves outbound networking enabled.
+- `networking=yes|no`: allow or block outbound HTTP requests from PHP (such as `wp_remote_get()`; defaults to `yes`). Pass `networking=no` explicitly for offline PHP tests; omitting `networking` leaves outbound networking enabled. Query API asset parameters such as `plugin=` and `theme=` still install even with `networking=no`.
 - `login=yes|no`: control admin auto-login. Use `login=no` to prevent automatic admin login; admin pages will require manual login.
 - `multisite=yes|no`: choose single-site or multisite mode at boot.
 - `url=/path/`: choose the first page to show. Use `/wp-admin/` for the dashboard or `/wp-admin/site-editor.php` for the Site Editor.
-- `language=<locale>`: set a WordPress locale such as `de_DE`; pair with `networking=yes` so translations can download.
+- `language=<locale>`: set a WordPress locale such as `de_DE`. Core translations for a fresh site download in the browser even with `networking=no`; translation downloads made by PHP after installation require `networking=yes`.
 - `import-site=<zip-url>`: import a public, URL-encoded, CORS-enabled site ZIP.
 - `import-wxr=<wxr-url>`: import a public, URL-encoded, CORS-enabled WordPress export XML/WXR file.
 - `site-slug=<slug>`: select a saved browser site by slug. Use the selected interaction method to discover existing slugs first.

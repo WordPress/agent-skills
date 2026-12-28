@@ -23,7 +23,7 @@ Available site-manager operations:
 - `setActiveSite(slug)`: switch to an existing site and wait for it to boot.
 - `isReady()`: wait until the active site and its client are ready.
 - `getClient()`: get the active site's `PlaygroundClient`.
-- `keep(slug?, name?)`: mark an autosaved site (`persistence: "autosave"`) as an explicit saved site (`persistence: "explicit"`) without copying files or rebooting.
+- `keep(slug?, name?)`: mark an autosaved site (`persistence: "autosave"`) as an explicit saved site (`persistence: "explicit"`) without copying files or rebooting. Throws `Cannot keep a temporary site. Autosave it first.` on a `temporary` site (use `saveInBrowser()` instead).
 - `saveInBrowser(name?)`: persist the active temporary site to OPFS, or promote an active autosaved site to an explicit saved site.
 - `saveToLocalFileSystem(name?, handle?)`: persist the active site to a user-selected local directory when the browser supports it.
 - `rename(newName)`: rename the active saved site.
