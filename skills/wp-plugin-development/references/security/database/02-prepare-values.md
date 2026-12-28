@@ -10,6 +10,7 @@
 
 - Prefer `$wpdb->insert()` / `update()` / `delete()` with a formats array for simple writes.
 - Use `$wpdb->prepare()` for every dynamic value.
+- For a `LIKE` search, escape the term with `$wpdb->esc_like()`, add the `%` wildcards around it, and pass the result through a `%s` placeholder. `prepare()` alone leaves `%` and `_` in the term working as wildcards.
 
 **Exceptions:** None.
 
