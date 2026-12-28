@@ -79,7 +79,7 @@ $tasks   = array(
 );
 $task    = sanitize_key( wp_unslash( $_POST['task'] ?? '' ) );
 $post_id = absint( wp_unslash( $_POST['post_id'] ?? 0 ) );
-if ( ! isset( $tasks[ $task ] ) ) {
+if ( ! isset( $tasks[ $task ] ) || ! $post_id ) {
 	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
 if ( ! current_user_can( $tasks[ $task ]['capability'], $post_id ) ) {
