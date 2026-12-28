@@ -145,7 +145,8 @@ Unverified backup import
 
 Security bulletins:
 - CWE-345, Insufficient Verification of Data Authenticity
-- CWE-89, Improper Neutralization of Special Elements used in an SQL Command (SQL Injection)
 - OWASP A08:2021, Software and Data Integrity Failures
+- CWE-89, Improper Neutralization of Special Elements used in an SQL Command (SQL Injection)
+- OWASP A03:2021, Injection
 
 - **Writable uploads folder → swapped backup file → administrator runs the import → arbitrary SQL → site takeover.** A file-write bug in another plugin, an upload flaw, or FTP access lets the attacker replace `backup.sql` with statements that create an administrator account or change `default_role`. The administrator then clicks Import in good faith. The nonce and capability checks pass, because the request is genuine, and the SQL runs with the site's full database privileges. Fix: record a keyed hash when the plugin exports the file and verify it with `hash_equals()` before running anything, and store backups where they cannot be modified or downloaded.
