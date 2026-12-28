@@ -16,6 +16,7 @@ inspecting and exercising the intended MCP endpoint itself.
   environment (never against a site with real users or content).
 - Identify the intended MCP endpoint (URL or stdio/bridge transport) and
   which abilities are expected to be exposed (for example,
+  `meta.public => true` on WordPress 7.1+ / MCP Adapter 0.6.0+,
   `meta.mcp.public => true`, custom MCP server configuration, or
   explicit client requirements).
 
