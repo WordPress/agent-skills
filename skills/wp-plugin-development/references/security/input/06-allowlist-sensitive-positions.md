@@ -37,11 +37,17 @@ Shows: verify the nonce, use fixed maps for request-selected targets, and check 
 $name = sanitize_key( wp_unslash( $_POST['option'] ?? '' ) );
 update_option( $name, sanitize_text_field( wp_unslash( $_POST['value'] ?? '' ) ) );
 
-// Safe: the request can only pick from a fixed map.
+// Safe: the request can only pick from a fixed map, and each entry names the sanitizer for its type.
 check_admin_referer( 'myplugin_update_setting' );
 $options = array(
-	'color'  => 'myplugin_color',
-	'layout' => 'myplugin_layout',
+	'color' => array(
+		'option'   => 'myplugin_color',
+		'sanitize' => 'sanitize_hex_color',
+	),
+	'title' => array(
+		'option'   => 'myplugin_title',
+		'sanitize' => 'sanitize_text_field',
+	),
 );
 $key = sanitize_key( wp_unslash( $_POST['setting'] ?? '' ) );
 if ( ! isset( $options[ $key ] ) ) {
@@ -50,7 +56,15 @@ if ( ! isset( $options[ $key ] ) ) {
 if ( ! current_user_can( 'manage_options' ) ) {
 	wp_die( esc_html__( 'Operation not allowed.', 'myplugin' ), '', array( 'response' => 403 ) );
 }
-update_option( $options[ $key ], sanitize_text_field( wp_unslash( $_POST['value'] ?? '' ) ) );
+$value = wp_unslash( $_POST['value'] ?? '' );
+if ( ! is_string( $value ) ) {
+	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
+}
+$value = call_user_func( $options[ $key ]['sanitize'], $value );
+if ( null === $value || '' === $value ) {
+	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
+}
+update_option( $options[ $key ]['option'], $value );
 ```
 
 ```php

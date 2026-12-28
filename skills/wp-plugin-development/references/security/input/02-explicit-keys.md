@@ -36,15 +36,19 @@ $color = sanitize_hex_color( $color );
 if ( '' === $color || null === $color ) {
 	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
+$columns = absint( wp_unslash( $_POST['columns'] ?? 0 ) );
+if ( $columns < 1 || $columns > 6 ) {
+	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
+}
 $settings = array(
 	'color'   => $color,
-	'columns' => absint( wp_unslash( $_POST['columns'] ?? 0 ) ),
+	'columns' => $columns,
 	'title'   => sanitize_text_field( wp_unslash( $_POST['title'] ?? '' ) ),
 );
 update_option( 'myplugin_settings', $settings );
 ```
 
-`absint()` converts the submitted `columns` value; it does not validate an application-specific allowed range or count.
+`absint()` only converts the submitted `columns` value; the range check decides whether it is acceptable. Use the range your feature allows.
 
 ## Attack methodology
 
