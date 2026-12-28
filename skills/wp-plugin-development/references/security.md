@@ -159,11 +159,10 @@ WordPress has no combined translate-and-escape functions for other contexts. Wra
 
 Escape dynamic values separately, and put them in `printf()` placeholders instead of concatenating them into the translatable string.
 ```php
-// Unsafe: dynamic value concatenated into the translatable string.
-printf( '<input placeholder="%s">', esc_attr__( 'Search', 'myplugin' ) );
+// Unsafe: the dynamic value is concatenated into the translatable string, so no translation matches, and it is printed unescaped.
+echo __( 'Hello, ' . $name, 'myplugin' );
 
-// Translation functions with placeholders: escape the dynamic values too, and put the placeholder in the translated string:
-// Safe: dynamic value escaped separately.
+// Safe: a placeholder in the translatable string, and the dynamic value escaped separately.
 printf( esc_html__( 'Hello, %s', 'myplugin' ), esc_html( $name ) );
 ```
 
