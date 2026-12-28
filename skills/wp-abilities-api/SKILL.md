@@ -63,15 +63,15 @@ Implement the ability in PHP registration with:
 - `label`/`description`,
 - `category`,
 - `meta`:
-  - add `readonly: true` when the ability is informational,
-  - set `show_in_rest: true` for abilities you want visible to clients.
+  - set `annotations` (`readonly`, `destructive`, `idempotent`) explicitly (they also determine the REST run HTTP method),
+  - set `public: true` (WP 7.1+; seeds `show_in_rest` and is inherited by MCP Adapter 0.6.0+) for abilities intended for external clients, or use `show_in_rest` / `mcp.public` for per-channel overrides (include `show_in_rest: true` when supporting WP 6.9-7.0).
 
 Use the documented init hooks for Abilities API registration so they load at the right time (see `references/php-registration.md`).
 
 ### 5) Confirm REST exposure
 
 - Verify the REST endpoints exist and return expected results (see `references/rest-api.md`).
-- If the client still can’t see the ability, confirm `meta.show_in_rest` is enabled and you’re querying the right endpoint.
+- If the client still can’t see the ability, confirm `meta.public` (WP 7.1+) or `meta.show_in_rest` is enabled and you’re querying the right endpoint.
 
 ### 6) Consume from JS (if needed)
 
@@ -90,7 +90,7 @@ Use the documented init hooks for Abilities API registration so they load at the
 
 - Ability never appears:
   - registration code not running (wrong hook / file not loaded),
-  - missing `meta.show_in_rest`,
+  - missing `meta.public` (WP 7.1+) or `meta.show_in_rest`,
   - incorrect category/ID mismatch.
 - REST shows ability but JS doesn’t:
   - wrong REST base/namespace,
