@@ -75,7 +75,6 @@ Missing authorization (broken access control) - a nonce is not sufficient to enf
 
 Security bulletins:
 - CWE-862, Missing Authorization
-- CWE-285, Improper Authorization
 - OWASP A01:2021, Broken Access Control
 
 - **Valid nonce, no capability check → low-privilege write.** A nonce demonstrates possession of a valid token; it does not prove request origin or that the user may perform the action. WordPress says to assume nonces can be compromised and not to rely on them for authentication, authorization, or access control. If a subscriber obtains the nonce, they can replay it against a privileged action. Fix: pair the nonce with `current_user_can()`.

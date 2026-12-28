@@ -3,7 +3,7 @@
 Consult this **security reference** when 
 - creating new plugins or features
 - updating existing plugins or features
-- accessing or hardening plugin security
+- assessing or hardening plugin security
 
 ## Table of Contents
 
@@ -130,7 +130,7 @@ Escape late, at output, using the function that matches the context:
 - HTML attribute: `esc_attr()`
 - URL: `esc_url()`
 - Textarea: `esc_textarea()`
-- JavaScript strings: `esc_js()`
+- JavaScript strings: `wp_json_encode()`; use `esc_js()` only inside an inline event handler attribute such as `onclick`
 
 ### Internationalization (i18n) and Localization (l10n)
 
@@ -326,7 +326,7 @@ When fixing a finding, check what else reaches the same data, sink, or file, and
 
 ## Final Pass Review
 - [ ] **Checklist** Ensure all security checklist items are addressed and properly implemented.
-- [ ] **Edge Cases** Verify that all edge cases have been noted for review and not implemented.
+- [ ] **Edge Cases** Handle each edge case you found, or report it to the user. Don't skip one silently.
 - [ ] **PCP** Run the code through the Plugin Check Plugin's CLI tool to catch any remaining issues. Any findings should be addressed before finalizing the review, and security sniff ignores should be documented and justified.
 
 Common review guidance:
