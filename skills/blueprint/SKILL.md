@@ -40,7 +40,7 @@ All optional. Only documented keys are allowed — the schema rejects unknown pr
 | `constants` | object | Shorthand for `defineWpConfigConsts`. Values: string/boolean/number |
 | `plugins` | array | Shorthand for `installPlugin` steps. Strings = wp.org slugs |
 | `siteOptions` | object | Shorthand for `setSiteOptions` |
-| `login` | boolean or object | `true` = login as `"admin"`/`"password"`. Object = `{ username, password }` — both fields required |
+| `login` | boolean or object | `true` = login as `"admin"`/`"password"`. Object = `{ username, password }` — both fields are required by the schema, though only `username` is used (the password isn't checked) |
 | `steps` | array | Main execution pipeline. Runs after shorthands |
 
 ### preferredVersions Values
@@ -277,7 +277,7 @@ Then activate it with a separate step:
 | `"step": "cli"` | `"step": "wp-cli"` |
 | Flat file map as `writeFiles.filesTree` | Must be `{ name, files }` (inline directory), `literal:directory`, or `git:directory` |
 | `writeFiles` pointing to `/plugins/` for a multi-file plugin | `filesTree.name` is not appended — include the target folder in `writeToPath` (`/wordpress/wp-content/plugins/my-plugin/`) |
-| Partial top-level `login` object (`{ "username": "admin" }`) | Provide both `username` and `password`, or use `"login": true` |
+| Partial top-level `login` object (`{ "username": "admin" }`) | Provide both `username` and `password` (both are required by the schema; only `username` is used), or use `"login": true` |
 | `runWpInstallationWizard` without `options` | `options` is required — pass `"options": {}` when using defaults |
 | Path separators in `files` keys | Use nested objects for subdirectories |
 | `runPHP` without `wp-load.php` | Always `require '/wordpress/wp-load.php';` for WP functions |
