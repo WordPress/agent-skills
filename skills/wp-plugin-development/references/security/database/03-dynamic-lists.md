@@ -44,4 +44,4 @@ Security bulletins:
 - CWE-89, Improper Neutralization of Special Elements used in an SQL Command (SQL Injection)
 - OWASP A03:2021, Injection
 
-- **Uncast value or list → SQL injection → credential disclosure.** The attacker sends `ids=1) UNION SELECT user_pass FROM wp_users -- `. Sanitization does not help, because `sanitize_text_field()` strips tags but keeps SQL keywords. The query returns password hashes in a field the page prints, and they can be cracked offline. Fix: cast every item with `absint()` *and* use one `%d` placeholder per item.
+- **Uncast value or list → SQL injection → credential disclosure.** For a table with three columns, the attacker sends `1) UNION SELECT 1,user_pass,3 FROM wp_users -- -` as `ids`. Sanitization does not help, because `sanitize_text_field()` strips tags but keeps SQL keywords. The query returns password hashes in a field the page prints, and they can be cracked offline. Fix: cast every item with `absint()` *and* use one `%d` placeholder per item.

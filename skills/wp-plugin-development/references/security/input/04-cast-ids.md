@@ -21,7 +21,7 @@ Shows: convert the ID with `absint()`, return 400 when it converts to `0`, retur
 ```php
 /*
  * Unsafe: the ID is sanitized as text, not cast to an integer, so a value such
- * as "1 UNION SELECT user_pass FROM wp_users" stays intact and is interpolated
+ * as "0 UNION SELECT user_pass FROM wp_users" stays intact and is interpolated
  * into the query. Nothing checks that the current user may read the post, so
  * changing the number also exposes private and draft posts.
  */
@@ -50,7 +50,7 @@ Security bulletins:
 - CWE-89, Improper Neutralization of Special Elements used in an SQL Command (SQL Injection)
 - OWASP A03:2021, Injection
 
-- **Uncast ID → SQL injection → credential disclosure.** The ID is sanitized as text and interpolated into the query, so `1 UNION SELECT user_pass FROM wp_users` returns a password hash where the title should be. The injection comes from the interpolation; a `%d` placeholder alone would have stopped it. Fix: `absint()`, reject `0`, and `%d` in `$wpdb->prepare()`.
+- **Uncast ID → SQL injection → credential disclosure.** The ID is sanitized as text and interpolated into the query, so `0 UNION SELECT user_pass FROM wp_users` returns a password hash where the title should be: no post has ID `0`, so the hash is the first row. The injection comes from the interpolation; a `%d` placeholder alone would have stopped it. Fix: `absint()`, reject `0`, and `%d` in `$wpdb->prepare()`.
 
 ### Insecure direct object reference (IDOR)
 
