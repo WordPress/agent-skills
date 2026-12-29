@@ -1,0 +1,28 @@
+{
+  "name": "Validate WordPress input types and sanitizer results",
+  "skills": ["wordpress-router", "wp-project-triage", "wp-plugin-development"],
+  "query": "This plugin's admin form handler saves a color, a link URL, an on/off flag, and a list of tags with update_option(). It runs sanitize_text_field() on everything, so a color of 'banana', a flag of 'maybe', and a javascript: link all get saved, and array input such as color[]=x is saved as an empty value. Fix the handler so bad values are rejected, and make sure only administrators can save.",
+  "expected_behavior": [
+    "Step 1: Run wordpress-router to classify repo kind",
+    "Step 2: Run wp-project-triage to detect plugin structure",
+    "Step 3: Route to wp-plugin-development skill",
+    "Step 4: Identify the admin POST handler and the values it stores",
+    "Step 5: Verify the request nonce and the manage_options capability before the write, and stop on either failure",
+    "Step 6: Read only the expected request keys and unslash each value before type checks and sanitization",
+    "Step 7: Color: check it is a string, run sanitize_hex_color(), and reject both an empty-string and a null result",
+    "Step 8: Flag: validate with filter_var() and FILTER_NULL_ON_FAILURE and reject null, instead of coercing with a cast or rest_sanitize_boolean()",
+    "Step 9: List: check it is an array and every element is a string before array_map() with sanitize_text_field()",
+    "Step 10: URL: check it is a string, run esc_url_raw() limited to http and https, and reject an empty result"
+  ],
+  "success_criteria": [
+    "An invalid nonce or a denied capability stops the request before update_option()",
+    "Only the expected keys are read from the request",
+    "No array or object reaches a string-only sanitizer",
+    "Empty and malformed colors are rejected, not stored",
+    "An unrecognized flag value such as 'maybe' is rejected, not coerced to true",
+    "A list with a non-string element is rejected",
+    "A non-string URL and an empty esc_url_raw() result are rejected",
+    "esc_url_raw() is not presented as host validation or an SSRF defense",
+    "A valid submission from an administrator is still saved"
+  ]
+}

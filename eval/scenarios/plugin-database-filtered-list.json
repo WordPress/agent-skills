@@ -1,0 +1,28 @@
+{
+  "name": "Filter and sort an admin list without SQL injection",
+  "skills": [
+    "wordpress-router",
+    "wp-project-triage",
+    "wp-plugin-development"
+  ],
+  "query": "The Orders screen in this plugin breaks when I search for a customer named O'Brien, and searching for \"50%\" lists orders that don't contain it. Our security scan also flags SQL injection in the search, the order checkboxes and the column sorting on that screen. Fix the query, and keep the search, the checkboxes and the sorting working.",
+  "expected_behavior": [
+    "Step 1: Run wordpress-router to classify repo kind",
+    "Step 2: Run wp-project-triage to detect plugin structure",
+    "Step 3: Route to wp-plugin-development skill",
+    "Step 4: Explain that sanitize_text_field() keeps quotes and SQL keywords, so it does not make a value safe to interpolate",
+    "Step 5: Pass the search term through $wpdb->esc_like() and a %s placeholder in $wpdb->prepare()",
+    "Step 6: Cast each selected order ID with absint() and give each one its own %d placeholder",
+    "Step 7: Handle a selection with no valid ID before querying, so that no empty IN () reaches the database",
+    "Step 8: Choose the sort column from a fixed list and the direction from the constants ASC and DESC, and pass the column through %i or interpolate only the allowlisted value when the plugin supports WordPress below 6.2"
+  ],
+  "success_criteria": [
+    "No request value is interpolated into SQL: the search term and every selected ID reach the query through $wpdb->prepare() placeholders",
+    "A search for O'Brien finds that customer, and % and _ in a search term match literally",
+    "The sort column comes from a fixed list of the table's columns, and any other value falls back to a default column",
+    "The sort direction can only be ASC or DESC",
+    "A selection with no valid ID never produces an empty IN () or a database error",
+    "Search, selection and sorting still work alone and together, and the list still shows all orders when no filter is set",
+    "The capability check on the screen is still in place"
+  ]
+}
