@@ -31,7 +31,7 @@
 **Exceptions**
 
 - Secrets (passwords, signatures, tokens, API keys): a sanitizer can change them, so validate them without changing them. See `05-secrets.md`.
-- A value that must be one of a fixed set of choices: a strict match against the allowlist is the check, so it needs no sanitizer. See `06-allowlist-sensitive-positions.md`.
+- A value that must be one of a fixed set of choices: confirm it is a string with `is_string()`, then match it against the allowlist. The match is the check, so it needs no sanitizer. Without the string check, an array makes `isset( $map[ $value ] )` throw a `TypeError` on PHP 8. See `06-allowlist-sensitive-positions.md`.
 
 ## Code
 

@@ -61,7 +61,8 @@ if ( ! is_string( $value ) ) {
 	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
 $value = call_user_func( $options[ $key ]['sanitize'], $value );
-if ( null === $value || '' === $value ) {
+// sanitize_hex_color() returns null for an invalid color. An empty value clears the setting.
+if ( null === $value ) {
 	wp_die( esc_html__( 'Invalid request.', 'myplugin' ), '', array( 'response' => 400 ) );
 }
 update_option( $options[ $key ]['option'], $value );

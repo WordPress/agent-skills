@@ -115,7 +115,7 @@ Upstream reference:
 
 - **IN-1 — Nonces:** For applicable cookie-authenticated browser state changes, use a nonce for CSRF protection alongside authentication and capability checks. A nonce is not authentication; webhooks, CLI, and cron need transport-appropriate checks, not a universal WordPress nonce. See [`01-nonce-input.md`](security/input/01-nonce-input.md).
 - **IN-2 — Explicit keys:** Read only expected request keys and unslash each value before processing; do not process a whole request array. See [`02-explicit-keys.md`](security/input/02-explicit-keys.md).
-- **IN-3 — Type-specific handling:** Validate and sanitize according to the expected data type. Secrets (IN-5) and fixed choices (IN-6) are the exceptions: validate them without sanitizing. URL storage sanitation does not establish an allowed host or prevent SSRF. See [`03-validate-sanitize-type.md`](security/input/03-validate-sanitize-type.md).
+- **IN-3 — Type-specific handling:** Validate and sanitize according to the expected data type. Secrets (IN-5) and fixed choices (IN-6) are the exceptions: check that the value is a string, then validate it without sanitizing. URL storage sanitation does not establish an allowed host or prevent SSRF. See [`03-validate-sanitize-type.md`](security/input/03-validate-sanitize-type.md).
 - **IN-4 — IDs:** Convert numeric IDs with `absint()` and reject `0`. `absint()` coerces malformed input (`'5abc'` becomes `5`) rather than validating it, and a conversion does not authorize access to the object, so check the capability on the converted ID. See [`04-cast-ids.md`](security/input/04-cast-ids.md).
 - **IN-5 — Secrets:** Do not transform, display, or log opaque secrets; validate without changing them and use them only for their intended purpose. See [`05-secrets.md`](security/input/05-secrets.md).
 - **IN-6 — Sensitive positions:** Sanitization does not authorize or allowlist request-selected names, callbacks, or targets; use a fixed map or allowlist and transport-appropriate authorization and CSRF controls. See [`06-allowlist-sensitive-positions.md`](security/input/06-allowlist-sensitive-positions.md).
@@ -130,7 +130,8 @@ Escape late, at output, using the function that matches the context:
 - HTML attribute: `esc_attr()`
 - URL: `esc_url()`
 - Textarea: `esc_textarea()`
-- JavaScript strings: `wp_json_encode()`; use `esc_js()` only inside an inline event handler attribute such as `onclick`
+- JavaScript strings inside `<script>`: `wp_json_encode( $value, JSON_HEX_TAG | JSON_HEX_AMP )`, with no quotes around it, because it adds its own
+- JavaScript strings inside an inline event handler attribute such as `onclick`: `esc_js()`, inside single quotes
 
 ### Internationalization (i18n) and Localization (l10n)
 
@@ -155,7 +156,7 @@ WordPress has no combined translate-and-escape functions for other contexts. Wra
 
 - URLs: `esc_url( __( 'https://example.com/help', 'myplugin' ) )`
 - Textareas: `esc_textarea( __( 'Default text', 'myplugin' ) )`
-- JavaScript strings: pass translated strings through `wp_localize_script()` or `wp_json_encode()`, or use `wp_set_script_translations()` with `@wordpress/i18n`, instead of `esc_js()`.
+- JavaScript strings: pass translated strings through `wp_localize_script()` or `wp_json_encode()` with the flags above, or use `wp_set_script_translations()` with `@wordpress/i18n`, instead of `esc_js()`.
 
 Escape dynamic values separately, and put them in `printf()` placeholders instead of concatenating them into the translatable string.
 ```php
