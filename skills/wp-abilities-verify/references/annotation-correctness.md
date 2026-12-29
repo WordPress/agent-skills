@@ -32,7 +32,7 @@ annotation says it does.
 | Annotation | What it promises (from core) |
 |---|---|
 | `readonly: true` | No durable writes to user / business state. GET-style side-effect-free. |
-| `destructive: false` | Won't irreversibly destroy data or forfeit money. |
+| `destructive: false` | Performs only additive updates — does not overwrite or remove existing state. |
 | `idempotent: true` | Repeated calls with the same arguments produce no additional effect on the environment (per the `idempotent` annotation's docblock in `class-wp-ability.php`). |
 
 `readonly: true` prohibits durable writes to user or business state.
@@ -43,7 +43,8 @@ exceptions" section below. The static check treats unannotated writes
 as FAILs; annotated ones pass with the reason recorded as evidence.
 
 These overlap but are not redundant: `readonly` is the strictest;
-`destructive: false` is weaker (updates that don't destroy are OK);
+`destructive: false` allows only additive writes (creating new records
+without overwriting or removing existing state);
 `idempotent` is orthogonal (a POST that writes the same row twice is
 both "writes" and "idempotent").
 
@@ -65,10 +66,12 @@ For each ability, locate the `execute_callback` body (see
    anywhere — the database via `$wpdb`, options / post / user / term /
    comment writes, filesystem, cron schedules, or non-GET HTTP/REST
    delegates — FAILs readonly. A `destructive: false` callback that
-   deletes, refunds, voids, cancels, or trashes FAILs destructive. An
-   `idempotent: true` callback whose environmental effect *accumulates*
-   per call (counters, append-only logs, per-call cron schedules) FAILs
-   idempotent.
+   overwrites or removes existing state — including updates to existing
+   options, posts, or rows, as well as deletes, refunds, voids, cancels,
+   or trashes — FAILs destructive (`destructive: false` allows purely
+   additive writes only). An `idempotent: true` callback whose
+   environmental effect *accumulates* per call (counters, append-only
+   logs, per-call cron schedules) FAILs idempotent.
 3. **Record evidence.** Cite file + line of the offending pattern so a
    reviewer can jump straight to it.
 
@@ -146,7 +149,7 @@ Each finding gets one row in the run's "Annotation correctness" table:
 |---|---|---|---|
 | myplugin/get-things | readonly=true | OK | callback reads only |
 | myplugin/get-things-with-counts | readonly=true | FAIL | `src/Abilities/Things.php:142`: `$wpdb->update( $table, ... )` |
-| myplugin/submit-thing | destructive=false | OK | no destructive patterns |
+| myplugin/submit-thing | destructive=false | OK | additive insert only; no overwrites or deletions |
 | myplugin/submit-thing | idempotent=false | OK | check only applies when idempotent=true; false annotation acknowledged |
 ```
 
