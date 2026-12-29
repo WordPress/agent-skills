@@ -266,6 +266,7 @@ wp_delete_file( $target );
 - Temporary files from `wp_tempnam()`, deleted when the operation ends.
 - Root-level files that an integration requires (for example, a service verification file), created only on an explicit administrator action.
 - SVG uploads, only when sanitized server-side by a maintained sanitizer.
+- SQL imports an administrator uploads for a backup or migration feature. Read the file from PHP's temporary location instead of calling `wp_handle_upload()`, which would give the dump a URL. The checks it needs are in `security/database/06-sql-imports.md`.
 
 ## External Services, Credentials, and Privileged State
 
